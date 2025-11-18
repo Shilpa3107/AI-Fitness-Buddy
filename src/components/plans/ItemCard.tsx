@@ -19,29 +19,43 @@ export function ItemCard({ title, description }: ItemCardProps) {
   const fallbackImage = PlaceHolderImages.find(p => p.id === 'image-fallback');
 
   useEffect(() => {
+    let isCancelled = false;
     const generateImage = async () => {
+      if (!title) {
+        setIsLoading(false);
+        return;
+      }
       setIsLoading(true);
       try {
         const result = await generateImageAction(title);
-        if (result?.imageUrl) {
-          setImageUrl(result.imageUrl);
-        } else {
-          // Don't throw, just use fallback
-          setImageUrl(fallbackImage?.imageUrl || '');
+        if (!isCancelled) {
+          if (result?.imageUrl) {
+            setImageUrl(result.imageUrl);
+          } else {
+            setImageUrl(fallbackImage?.imageUrl || '');
+          }
         }
       } catch (error) {
-        console.error(error);
-        toast({
-            variant: 'destructive',
-            title: 'Image Generation Failed',
-            description: `Could not generate an image for "${title}". Using a fallback.`,
-        });
-        setImageUrl(fallbackImage?.imageUrl || '');
+        if (!isCancelled) {
+          console.error(error);
+          toast({
+              variant: 'destructive',
+              title: 'Image Generation Failed',
+              description: `Could not generate an image for "${title}". Using a fallback.`,
+          });
+          setImageUrl(fallbackImage?.imageUrl || '');
+        }
       } finally {
-        setIsLoading(false);
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
       }
     };
     generateImage();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [title, toast, fallbackImage]);
 
   return (
@@ -51,10 +65,9 @@ export function ItemCard({ title, description }: ItemCardProps) {
         </CardHeader>
         <CardContent className="flex-grow flex flex-col justify-between gap-4">
             <div className="aspect-video w-full relative">
-                {isLoading && (
+                {isLoading ? (
                     <Skeleton className="h-full w-full rounded-md" />
-                )}
-                {imageUrl && !isLoading && (
+                ) : imageUrl ? (
                     <Image
                     src={imageUrl}
                     alt={`AI generated image of ${title}`}
@@ -62,7 +75,7 @@ export function ItemCard({ title, description }: ItemCardProps) {
                     className="object-cover rounded-md"
                     data-ai-hint={title}
                     />
-                )}
+                ) : null}
             </div>
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </CardContent>
