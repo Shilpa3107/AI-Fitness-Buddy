@@ -12,16 +12,16 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const WorkoutPlanInputSchema = z.object({
-  name: z.string().describe('The user\'s name.'),
-  age: z.number().describe('The user\'s age.'),
-  gender: z.string().describe('The user\'s gender.'),
-  height: z.number().describe('The user\'s height in centimeters.'),
-  weight: z.number().describe('The user\'s weight in kilograms.'),
-  fitnessGoal: z.string().describe('The user\'s fitness goal (e.g., Weight Loss, Muscle Gain).'),
-  fitnessLevel: z.string().describe('The user\'s current fitness level (Beginner, Intermediate, Advanced).'),
-  workoutLocation: z.string().describe('The user\'s preferred workout location (Home, Gym, Outdoor).'),
-  medicalHistory: z.string().optional().describe('The user\'s medical history (optional).'),
-  stressLevel: z.string().optional().describe('The user\'s stress level (optional).'),
+  name: z.string().describe("The user's name."),
+  age: z.number().describe("The user's age."),
+  gender: z.string().describe("The user's gender."),
+  height: z.number().describe("The user's height in centimeters."),
+  weight: z.number().describe("The user's weight in kilograms."),
+  fitnessGoal: z.string().describe("The user's fitness goal (e.g., Weight Loss, Muscle Gain)."),
+  fitnessLevel: z.string().describe("The user's current fitness level (Beginner, Intermediate, Advanced)."),
+  workoutLocation: z.string().describe("The user's preferred workout location (Home, Gym, Outdoor)."),
+  medicalHistory: z.string().optional().describe("The user's medical history (optional)."),
+  stressLevel: z.string().optional().describe("The user's stress level (optional)."),
 });
 export type WorkoutPlanInput = z.infer<typeof WorkoutPlanInputSchema>;
 
