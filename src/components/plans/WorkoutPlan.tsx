@@ -7,10 +7,9 @@ import { Separator } from '../ui/separator';
 
 type WorkoutPlanProps = {
   content: string;
-  onItemClick: (item: string) => void;
 };
 
-export function WorkoutPlan({ content, onItemClick }: WorkoutPlanProps) {
+export function WorkoutPlan({ content }: WorkoutPlanProps) {
   const { speak, stop, isSpeaking } = useTextToSpeech();
 
   const handleSpeak = () => {
@@ -38,7 +37,7 @@ export function WorkoutPlan({ content, onItemClick }: WorkoutPlanProps) {
         </Button>
       </div>
       <Separator />
-      <MarkdownRenderer content={content} onItemClick={onItemClick} />
+      <MarkdownRenderer content={content} />
     </div>
   );
 }

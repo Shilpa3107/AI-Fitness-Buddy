@@ -8,7 +8,6 @@ import { WorkoutPlan } from './WorkoutPlan';
 import { DietPlan } from './DietPlan';
 import { AiTips } from './AiTips';
 import { useState } from 'react';
-import { ImageGenerator } from './ImageGenerator';
 
 type PlanDisplayProps = {
   plan: Plan;
@@ -16,13 +15,6 @@ type PlanDisplayProps = {
 };
 
 export function PlanDisplay({ plan, onRegenerate }: PlanDisplayProps) {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState('');
-
-  const handleItemClick = (item: string) => {
-    setSelectedItem(item);
-    setDialogOpen(true);
-  };
 
   const handlePrint = () => {
     window.print();
@@ -31,7 +23,7 @@ export function PlanDisplay({ plan, onRegenerate }: PlanDisplayProps) {
   return (
     <>
       <div className="bg-muted/40">
-        <div className="container mx-auto max-w-6xl py-8 px-4">
+        <div className="container mx-auto max-w-7xl py-8 px-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>
                     <h1 className="font-headline text-4xl font-bold tracking-tight">Your Personal AI Plan</h1>
@@ -61,10 +53,10 @@ export function PlanDisplay({ plan, onRegenerate }: PlanDisplayProps) {
                         <Card>
                         <CardHeader>
                             <CardTitle>🏋️ Weekly Workout Plan</CardTitle>
-                            <CardDescription>A complete guide to your exercises for the week. Click on an exercise name to see a visual.</CardDescription>
+                            <CardDescription>A complete guide to your exercises for the week. Images are AI-generated representations.</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <WorkoutPlan content={plan.workoutPlan} onItemClick={handleItemClick} />
+                            <WorkoutPlan content={plan.workoutPlan} />
                         </CardContent>
                         </Card>
                     </TabsContent>
@@ -73,10 +65,10 @@ export function PlanDisplay({ plan, onRegenerate }: PlanDisplayProps) {
                         <Card>
                         <CardHeader>
                             <CardTitle>🥗 Daily Diet Plan</CardTitle>
-                            <CardDescription>Your personalized meal plan for optimal nutrition. Click on a food item to see a visual.</CardDescription>
+                            <CardDescription>Your personalized meal plan for optimal nutrition. Images are AI-generated representations.</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <DietPlan content={plan.dietPlan} onItemClick={handleItemClick} />
+                            <DietPlan content={plan.dietPlan} />
                         </CardContent>
                         </Card>
                     </TabsContent>
@@ -88,11 +80,6 @@ export function PlanDisplay({ plan, onRegenerate }: PlanDisplayProps) {
             </div>
         </div>
       </div>
-      <ImageGenerator
-        isOpen={dialogOpen}
-        setIsOpen={setDialogOpen}
-        itemName={selectedItem}
-      />
     </>
   );
 }
