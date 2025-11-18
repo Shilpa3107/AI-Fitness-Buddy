@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
   name: 'generatePersonalizedDietPlanPrompt',
   input: {schema: GeneratePersonalizedDietPlanInputSchema},
   output: {schema: GeneratePersonalizedDietPlanOutputSchema},
-  prompt: `You are an expert nutritionist. Generate a personalized diet plan for the user based on the following information:
+  prompt: `You are an expert nutritionist. Generate a personalized diet plan for the user based on the following information.
 
 User Details:
 Name: {{{name}}}
@@ -56,7 +56,13 @@ Allergies: {{{allergies}}}
 Medical History: {{{medicalHistory}}}
 Stress Level: {{{stressLevel}}}
 
-Provide a detailed diet plan including meal breakdowns for breakfast, lunch, dinner, and snacks. Consider dietary preferences, allergies, fitness goals, and medical history to create a healthy and effective eating regime.
+Instructions:
+- The output MUST be in Markdown format.
+- Start with a main title: "# Daily Meal Plan".
+- Create sections for each meal type: "### Breakfast", "### Lunch", "### Dinner", and "### Snacks".
+- Under each section, list meal options as a bulleted list (e.g., "- Scrambled Eggs: with spinach and a side of whole-wheat toast.").
+- Keep descriptions brief and to the point.
+- Do not add any introductory or concluding paragraphs.
 `,
 });
 

@@ -38,8 +38,9 @@ const workoutPlanPrompt = ai.definePrompt({
   name: 'workoutPlanPrompt',
   input: {schema: WorkoutPlanInputSchema},
   output: {schema: WorkoutPlanOutputSchema},
-  prompt: `You are a personal fitness coach. Generate a workout plan for the following user:
+  prompt: `You are a personal fitness coach. Generate a workout plan for the following user.
 
+User Details:
 Name: {{{name}}}
 Age: {{{age}}}
 Gender: {{{gender}}}
@@ -48,16 +49,16 @@ Weight: {{{weight}}} kg
 Fitness Goal: {{{fitnessGoal}}}
 Fitness Level: {{{fitnessLevel}}}
 Workout Location: {{{workoutLocation}}}
+{{#if medicalHistory}}Medical History: {{{medicalHistory}}}{{/if}}
+{{#if stressLevel}}Stress Level: {{{stressLevel}}}{{/if}}
 
-{{#if medicalHistory}}
-Medical History: {{{medicalHistory}}}
-{{/if}}
-
-{{#if stressLevel}}
-Stress Level: {{{stressLevel}}}
-{{/if}}
-
-Provide a workout plan with daily exercise routines, sets, reps, and rest times. Ensure the plan is safe and effective for their fitness level and goals. Focus on making it actionable, avoid motivational pep talk.
+Instructions:
+- The output MUST be in Markdown format.
+- Start with a main title: "# Weekly Workout Schedule".
+- Create sections for each day of the week (e.g., "### Monday: Chest Day", "### Tuesday: Leg Day").
+- Under each day, list exercises as a bulleted list (e.g., "- Push-ups: 3 sets of 12 reps.").
+- Keep descriptions brief and to the point.
+- Do not add any introductory or concluding paragraphs.
 `,
 });
 
