@@ -38,7 +38,7 @@ const workoutPlanPrompt = ai.definePrompt({
   name: 'workoutPlanPrompt',
   input: {schema: WorkoutPlanInputSchema},
   output: {schema: WorkoutPlanOutputSchema},
-  prompt: `You are a personal fitness coach. Generate a workout plan for the following user.
+  prompt: `You are a personal fitness coach. Generate a workout plan for the following user for all 7 days of the week.
 
 User Details:
 Name: {{{name}}}
@@ -54,8 +54,9 @@ Workout Location: {{{workoutLocation}}}
 
 Instructions:
 - The output MUST be in Markdown format.
+- Create a plan for all 7 days of the week, including Sunday. Sunday can be a rest day or a light activity day.
 - Start with a main title: "# Weekly Workout Schedule".
-- Create sections for each day of the week (e.g., "### Monday: Chest Day", "### Tuesday: Leg Day").
+- Create sections for each day of the week (e.g., "### Monday: Chest Day", "### Tuesday: Leg Day", ..., "### Sunday: Rest & Recovery").
 - Under each day, list exercises as a bulleted list (e.g., "- Push-ups: 3 sets of 12 reps.").
 - Keep descriptions brief and to the point.
 - Do not add any introductory or concluding paragraphs.
