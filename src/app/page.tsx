@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { UserProfileForm } from '@/components/forms/UserProfileForm';
 import { PlanDisplay } from '@/components/plans/PlanDisplay';
@@ -10,12 +10,18 @@ import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [plan, setPlan] = useState<Plan | null>(null);
+  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image');
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleFormSubmit = async (data: any) => {
     setIsLoading(true);
@@ -85,7 +91,19 @@ export default function Home() {
             )}
             <Card className="bg-card/80 backdrop-blur-sm">
               <CardContent className="p-6">
-                <UserProfileForm onSubmit={handleFormSubmit} isSubmitting={isLoading} />
+                {isClient ? (
+                  <UserProfileForm onSubmit={handleFormSubmit} isSubmitting={isLoading} />
+                ) : (
+                  <div className="space-y-6">
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-12 w-full mt-4" />
+                  </div>
+                )}
               </CardContent>
             </Card>
         </div>
