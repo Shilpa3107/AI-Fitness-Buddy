@@ -40,21 +40,21 @@ const workoutPlanPrompt = ai.definePrompt({
   output: {schema: WorkoutPlanOutputSchema},
   prompt: `You are a personal fitness coach. Generate a workout plan for the following user:
 
-Name: {{name}}
-Age: {{age}}
-Gender: {{gender}}
-Height: {{height}} cm
-Weight: {{weight}} kg
-Fitness Goal: {{fitnessGoal}}
-Fitness Level: {{fitnessLevel}}
-Workout Location: {{workoutLocation}}
+Name: {{{name}}}
+Age: {{{age}}}
+Gender: {{{gender}}}
+Height: {{{height}}} cm
+Weight: {{{weight}}} kg
+Fitness Goal: {{{fitnessGoal}}}
+Fitness Level: {{{fitnessLevel}}}
+Workout Location: {{{workoutLocation}}}
 
 {{#if medicalHistory}}
-Medical History: {{medicalHistory}}
+Medical History: {{{medicalHistory}}}
 {{/if}}
 
 {{#if stressLevel}}
-Stress Level: {{stressLevel}}
+Stress Level: {{{stressLevel}}}
 {{/if}}
 
 Provide a workout plan with daily exercise routines, sets, reps, and rest times. Ensure the plan is safe and effective for their fitness level and goals. Focus on making it actionable, avoid motivational pep talk.
