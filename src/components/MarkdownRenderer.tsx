@@ -41,6 +41,17 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     }
     currentSectionTitle = null;
   };
+
+  const flushRenderedSections = () => {
+    if (renderedSections.length > 0) {
+        elements.push(
+            <div key={`section-group-${elements.length}`} className="space-y-6">
+                {renderedSections}
+            </div>
+        );
+        renderedSections = [];
+    }
+  };
   
   lines.forEach((line) => {
     const trimmedLine = line.trim();
@@ -49,44 +60,30 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     if (trimmedLine.startsWith('### ')) {
         processList();
         currentSectionTitle = trimmedLine.substring(4);
-    } else if (isListItem) {
+    } else if (isListItem && currentSectionTitle) {
         listItems.push(trimmedLine.substring(2));
     } else if (!isListItem && listItems.length > 0) {
-        // Line that is not a list item, but we are in a list
         const lastItem = listItems[listItems.length - 1];
         if (lastItem && !lastItem.includes('\n')) {
           listItems[listItems.length - 1] += `\n${trimmedLine}`;
         }
     } else if (trimmedLine.startsWith('# ')) {
         processList();
-        // After processing any pending list, add the main title and reset sections
-        if (renderedSections.length > 0) {
-            elements.push(<div key={`day-sections-${elements.length}`} className="space-y-6">{renderedSections}</div>);
-            renderedSections = [];
-        }
+        flushRenderedSections();
         elements.push(<h2 key={`h2-${elements.length}`} className="font-headline text-3xl font-bold mt-8 mb-4 border-b pb-2">{trimmedLine.substring(2)}</h2>);
     } else if (trimmedLine.startsWith('## ')) {
         processList();
-        // After processing any pending list, add the section and reset sections
-        if (renderedSections.length > 0) {
-            elements.push(<div key={`day-sections-${elements.length}`} className="space-y-6">{renderedSections}</div>);
-            renderedSections = [];
-        }
+        flushRenderedSections();
         elements.push(<h3 key={`h3-${elements.length}`} className="font-headline text-2xl font-semibold mt-6 mb-3">{trimmedLine.substring(3)}</h3>);
     } else if (trimmedLine) {
         processList();
-         if (renderedSections.length > 0) {
-            elements.push(<div key={`day-sections-${elements.length}`} className="space-y-6">{renderedSections}</div>);
-            renderedSections = [];
-        }
+        flushRenderedSections();
         elements.push(<p key={`p-${elements.length}`} className="mb-4 text-base">{trimmedLine}</p>);
     }
   });
 
   processList();
-  if (renderedSections.length > 0) {
-      elements.push(<div key={`day-sections-final`} className="space-y-6">{renderedSections}</div>);
-  }
+  flushRenderedSections();
 
 
   return <div className="text-foreground/90 leading-relaxed space-y-6">{elements}</div>;
