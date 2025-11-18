@@ -42,10 +42,10 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      age: undefined,
+      age: 0,
       gender: '',
-      height: undefined,
-      weight: undefined,
+      height: 0,
+      weight: 0,
       fitnessGoal: '',
       fitnessLevel: '',
       workoutLocation: '',
@@ -79,7 +79,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Age</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="25" {...field} value={field.value ?? ''} />
+                  <Input type="number" placeholder="25" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -117,7 +117,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Height (cm)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="180" {...field} value={field.value ?? ''} />
+                  <Input type="number" placeholder="180" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -130,7 +130,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Weight (kg)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="75" {...field} value={field.value ?? ''} />
+                  <Input type="number" placeholder="75" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
