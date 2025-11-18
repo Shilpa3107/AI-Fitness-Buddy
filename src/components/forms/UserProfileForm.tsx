@@ -79,7 +79,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Age</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="25" {...field} />
+                  <Input type="number" placeholder="25" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -117,7 +117,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Height (cm)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="180" {...field} />
+                  <Input type="number" placeholder="180" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -130,7 +130,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Weight (kg)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="75" {...field} />
+                  <Input type="number" placeholder="75" {...field} value={field.value || ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -196,12 +196,12 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                     <SelectTrigger>
-                        <SelectValue placeholder="Select location" />
+                        <SelectValue placeholder="Select your location" />
                     </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                    <SelectItem value="Gym">Gym</SelectItem>
                     <SelectItem value="Home">Home</SelectItem>
+                    <SelectItem value="Gym">Gym</SelectItem>
                     <SelectItem value="Outdoor">Outdoor</SelectItem>
                     </SelectContent>
                 </Select>
@@ -218,13 +218,12 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                     <SelectTrigger>
-                        <SelectValue placeholder="Select diet" />
+                        <SelectValue placeholder="Select your diet" />
                     </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                     <SelectItem value="Anything">Anything</SelectItem>
-                    <SelectItem value="Veg">Vegetarian</SelectItem>
-                    <SelectItem value="Non-Veg">Non-Vegetarian</SelectItem>
+                    <SelectItem value="Vegetarian">Vegetarian</SelectItem>
                     <SelectItem value="Vegan">Vegan</SelectItem>
                     <SelectItem value="Keto">Keto</SelectItem>
                     </SelectContent>
@@ -239,24 +238,51 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
             control={form.control}
             name="medicalHistory"
             render={({ field }) => (
-            <FormItem>
-                <FormLabel>Medical History (Optional)</FormLabel>
+              <FormItem>
+                <FormLabel>Relevant Medical History (optional)</FormLabel>
                 <FormControl>
-                <Textarea placeholder="e.g., past injuries, chronic conditions" {...field} />
+                  <Textarea
+                    placeholder="e.g., knee injury, asthma"
+                    className="resize-none"
+                    {...field}
+                  />
                 </FormControl>
                 <FormDescription>
-                    This helps us create a safer plan for you.
+                  Please list any conditions that might affect your workout or diet.
                 </FormDescription>
                 <FormMessage />
-            </FormItem>
+              </FormItem>
+            )}
+          />
+
+        <FormField
+            control={form.control}
+            name="stressLevel"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Typical Stress Level</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select your stress level" />
+                    </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                    <SelectItem value="Low">Low</SelectItem>
+                    <SelectItem value="Medium">Medium</SelectItem>
+                    <SelectItem value="High">High</SelectItem>
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
             )}
         />
-
+        
         <Button type="submit" disabled={isSubmitting} className="w-full text-lg py-6">
           {isSubmitting ? (
             <>
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              Generating Plan...
+              Generating...
             </>
           ) : (
             'Create My Plan'
