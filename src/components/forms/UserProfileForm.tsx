@@ -28,6 +28,7 @@ const formSchema = z.object({
   fitnessLevel: z.string({ required_error: 'Please select your fitness level.' }),
   workoutLocation: z.string({ required_error: 'Please select your workout location.' }),
   dietaryPreferences: z.string({ required_error: 'Please select your dietary preferences.' }),
+  allergies: z.string().optional(),
   medicalHistory: z.string().optional(),
   stressLevel: z.string().optional(),
 });
@@ -42,14 +43,15 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      age: 0,
+      age: undefined,
       gender: '',
-      height: 0,
-      weight: 0,
+      height: undefined,
+      weight: undefined,
       fitnessGoal: '',
       fitnessLevel: '',
       workoutLocation: '',
       dietaryPreferences: '',
+      allergies: '',
       medicalHistory: '',
       stressLevel: 'Low',
     },
@@ -79,7 +81,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Age</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="25" {...field} value={field.value || ''} />
+                  <Input type="number" placeholder="25" {...field} value={field.value ?? ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -117,7 +119,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Height (cm)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="180" {...field} value={field.value || ''} />
+                  <Input type="number" placeholder="180" {...field} value={field.value ?? ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -130,7 +132,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
               <FormItem>
                 <FormLabel>Weight (kg)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="75" {...field} value={field.value || ''} />
+                  <Input type="number" placeholder="75" {...field} value={field.value ?? ''} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -234,6 +236,27 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
             />
         </div>
         
+        <FormField
+            control={form.control}
+            name="allergies"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Allergies (optional)</FormLabel>
+                <FormControl>
+                  <Textarea
+                    placeholder="e.g., peanuts, shellfish"
+                    className="resize-none"
+                    {...field}
+                  />
+                </FormControl>
+                <FormDescription>
+                  List any food allergies you have.
+                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
         <FormField
             control={form.control}
             name="medicalHistory"

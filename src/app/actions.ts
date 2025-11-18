@@ -16,6 +16,7 @@ const userProfileSchema = z.object({
     fitnessLevel: z.string().min(1, "Fitness level is required"),
     workoutLocation: z.string().min(1, "Workout location is required"),
     dietaryPreferences: z.string().min(1, "Dietary preferences are required"),
+    allergies: z.string().optional(),
     medicalHistory: z.string().optional(),
     stressLevel: z.string().optional(),
 });
@@ -59,7 +60,7 @@ export async function generatePlansAction(formData: unknown): Promise<Plan | nul
                 currentFitnessLevel: data.fitnessLevel,
                 workoutLocation: data.workoutLocation,
                 dietaryPreferences: data.dietaryPreferences,
-                allergies: '', // Assuming no allergy field was specified in form
+                allergies: data.allergies,
                 medicalHistory: data.medicalHistory,
                 stressLevel: data.stressLevel,
             }),
