@@ -4,16 +4,22 @@ import { useState, useCallback, useEffect } from 'react';
 
 export const useTextToSpeech = () => {
     const [isSpeaking, setIsSpeaking] = useState(false);
+    const [speechSynthesis, setSpeechSynthesis] = useState<SpeechSynthesis | null>(null);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+            setSpeechSynthesis(window.speechSynthesis);
+        }
+    }, []);
 
     const speak = useCallback((text: string) => {
-        if (typeof window === 'undefined' || !window.speechSynthesis) {
-            console.error('Text-to-speech not supported in this browser.');
+        if (!speechSynthesis) {
+            console.error('Text-to-speech not supported or not yet initialized.');
             return;
         }
 
-        // If speaking, a click should stop it.
-        if (window.speechSynthesis.speaking) {
-            window.speechSynthesis.cancel();
+        if (speechSynthesis.speaking) {
+            speechSynthesis.cancel();
             setIsSpeaking(false);
             return;
         }
@@ -26,24 +32,24 @@ export const useTextToSpeech = () => {
             setIsSpeaking(false);
         };
         
-        window.speechSynthesis.speak(utterance);
-    }, []);
+        speechSynthesis.speak(utterance);
+    }, [speechSynthesis]);
 
     const stop = useCallback(() => {
-        if (typeof window !== 'undefined' && window.speechSynthesis) {
-            window.speechSynthesis.cancel();
+        if (speechSynthesis) {
+            speechSynthesis.cancel();
             setIsSpeaking(false);
         }
-    }, []);
+    }, [speechSynthesis]);
 
-    // Cleanup on unmount
     useEffect(() => {
+        const synth = speechSynthesis;
         return () => {
-            if (typeof window !== 'undefined' && window.speechSynthesis) {
-                window.speechSynthesis.cancel();
+            if (synth) {
+                synth.cancel();
             }
         }
-    }, []);
+    }, [speechSynthesis]);
 
     return { speak, stop, isSpeaking };
 };
