@@ -25,13 +25,6 @@ export async function generateVisualRepresentation(input: GenerateVisualRepresen
   return generateVisualRepresentationFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateVisualRepresentationPrompt',
-  input: {schema: GenerateVisualRepresentationInputSchema},
-  output: {schema: GenerateVisualRepresentationOutputSchema},
-  prompt: `Generate a realistic image based on the following description: {{{itemDescription}}}. Return the image as a data URI.`,
-});
-
 const generateVisualRepresentationFlow = ai.defineFlow(
   {
     name: 'generateVisualRepresentationFlow',
@@ -39,9 +32,11 @@ const generateVisualRepresentationFlow = ai.defineFlow(
     outputSchema: GenerateVisualRepresentationOutputSchema,
   },
   async input => {
+    const prompt = `A realistic, cinematic, high-quality fitness-style photo of: ${input.itemDescription}.`;
+    
     const {media} = await ai.generate({
       model: 'googleai/imagen-4.0-fast-generate-001',
-      prompt: input.itemDescription,
+      prompt: prompt,
     });
 
     if (!media || !media.url) {
