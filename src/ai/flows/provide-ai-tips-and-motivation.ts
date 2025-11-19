@@ -11,12 +11,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AiTipsAndMotivationInputSchema = z.object({
-  fitnessGoal: z.string().describe('The user\'s fitness goal (e.g., weight loss, muscle gain).'),
-  currentFitnessLevel: z.string().describe('The user\'s current fitness level (Beginner, Intermediate, Advanced).'),
-  workoutLocation: z.string().describe('The user\'s preferred workout location (Home, Gym, Outdoor).'),
-  dietaryPreferences: z.string().describe('The user\'s dietary preferences (Veg, Non-Veg, Vegan, Keto).'),
-  medicalHistory: z.string().optional().describe('The user\'s medical history.'),
-  stressLevel: z.string().optional().describe('The user\'s stress level.'),
+  fitnessGoal: z.string().describe("The user's fitness goal (e.g., weight loss, muscle gain)."),
+  currentFitnessLevel: z.string().describe("The user's current fitness level (Beginner, Intermediate, Advanced)."),
+  workoutLocation: z.string().describe("The user's preferred workout location (Home, Gym, Outdoor)."),
+  dietaryPreferences: z.string().describe("The user's dietary preferences (Veg, Non-Veg, Vegan, Keto)."),
+  medicalHistory: z.string().optional().describe("The user's medical history."),
+  stressLevel: z.string().optional().describe("The user's stress level."),
 });
 export type AiTipsAndMotivationInput = z.infer<typeof AiTipsAndMotivationInputSchema>;
 
