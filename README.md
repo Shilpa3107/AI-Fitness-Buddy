@@ -44,3 +44,4 @@ This is a Next.js project. To get started with development:
 - `src/ai/`: Holds the Genkit flows for interacting with the AI models.
 - `src/lib/`: Utility functions and shared libraries.
 - `public/`: Static assets.
+# AI-Fitness-Buddy
