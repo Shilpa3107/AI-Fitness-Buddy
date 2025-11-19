@@ -147,7 +147,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Fitness Goal</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValuechange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Select your goal" />
@@ -225,7 +225,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
                       </FormControl>
                       <SelectContent>
                       <SelectItem value="Anything">Anything</SelectItem>
-                      <SelectItem value="Vegetarian">Vegetarian</SelectItem>
+                      <SelectItem value="Veg">Vegetarian</SelectItem>
                       <SelectItem value="Vegan">Vegan</SelectItem>
                       <SelectItem value="Keto">Keto</SelectItem>
                       </SelectContent>
