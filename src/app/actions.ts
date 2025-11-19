@@ -45,7 +45,7 @@ export async function generatePlansAction(formData: unknown): Promise<Plan | nul
                 height: data.height,
                 weight: data.weight,
                 fitnessGoal: data.fitnessGoal,
-                fitnessLevel: data.fitnessLevel,
+                currentFitnessLevel: data.fitnessLevel,
                 workoutLocation: data.workoutLocation,
                 medicalHistory: data.medicalHistory,
                 stressLevel: data.stressLevel,
