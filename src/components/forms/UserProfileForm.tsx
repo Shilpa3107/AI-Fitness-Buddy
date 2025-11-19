@@ -21,13 +21,13 @@ import { Loader2 } from 'lucide-react';
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   age: z.coerce.number().min(12, { message: 'You must be at least 12 years old.' }).max(100),
-  gender: z.string({ required_error: 'Please select a gender.' }),
+  gender: z.string({ required_error: 'Please select a gender.' }).min(1, { message: 'Please select a gender.' }),
   height: z.coerce.number().min(100, { message: 'Height must be at least 100 cm.' }),
   weight: z.coerce.number().min(30, { message: 'Weight must be at least 30 kg.' }),
-  fitnessGoal: z.string({ required_error: 'Please select a fitness goal.' }),
-  fitnessLevel: z.string({ required_error: 'Please select your fitness level.' }),
-  workoutLocation: z.string({ required_error: 'Please select your workout location.' }),
-  dietaryPreferences: z.string({ required_error: 'Please select your dietary preferences.' }),
+  fitnessGoal: z.string({ required_error: 'Please select a fitness goal.' }).min(1, { message: 'Please select a fitness goal.' }),
+  fitnessLevel: z.string({ required_error: 'Please select your fitness level.' }).min(1, { message: 'Please select your fitness level.' }),
+  workoutLocation: z.string({ required_error: 'Please select your workout location.' }).min(1, { message: 'Please select your workout location.' }),
+  dietaryPreferences: z.string({ required_error: 'Please select your dietary preferences.' }).min(1, { message: 'Please select your dietary preferences.' }),
   allergies: z.string().optional(),
   medicalHistory: z.string().optional(),
   stressLevel: z.string().optional(),
@@ -43,10 +43,10 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      age: 0,
+      age: undefined,
       gender: '',
-      height: 0,
-      weight: 0,
+      height: undefined,
+      weight: undefined,
       fitnessGoal: '',
       fitnessLevel: '',
       workoutLocation: '',
@@ -147,7 +147,7 @@ export function UserProfileForm({ onSubmit, isSubmitting }: UserProfileFormProps
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Fitness Goal</FormLabel>
-                <Select onValuechange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Select your goal" />
